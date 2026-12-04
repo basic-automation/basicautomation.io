@@ -5,7 +5,7 @@
  * Posts live on a volume rather than in the bundle, so this is a request-time
  * fetch rather than build-time content — see `server/utils/posts.ts` for why.
  */
-import { blogName, socialCardAlt, socialCardPath } from '~~/shared/posts/section'
+import { blogName, projectFeedPath, socialCardAlt, socialCardPath } from '~~/shared/posts/section'
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
 
@@ -34,6 +34,15 @@ const siteUrl = useSiteOrigin()
 useCanonical(() => `/projects/${slug.value}/blog`)
 
 useHead({
+  // This project's own feed, beside the site-wide ones `nuxt.config.ts` puts
+  // on every page, so a reader pointed at a project's news finds the feed for
+  // just that project.
+  link: [{
+    rel: 'alternate',
+    type: 'application/atom+xml',
+    title: () => `Basic Automation — ${blogName(slug.value, project.value?.name)}`,
+    href: () => projectFeedPath(slug.value),
+  }],
   script: [{
     type: 'application/ld+json',
     innerHTML: () => ldJson(blogLd(siteUrl, slug.value, blogName(slug.value, project.value?.name), posts.value)),
@@ -74,6 +83,12 @@ useSeoMeta({
       <p class="mt-4 max-w-3xl text-base leading-relaxed text-pn-fg">
         Releases, changes and notes. The about tab has what {{ project.name }}
         is and what it does.
+        <!-- Not a NuxtLink: the feed is a server route, not a page to route to. -->
+        Follow just this project with
+        <a
+          :href="projectFeedPath(slug)"
+          class="text-pn-fg-bright underline decoration-pn-muted underline-offset-4 hover:decoration-pn-fg-bright"
+        >its feed</a>.
       </p>
 
       <ProjectTabs :slug="slug" current="blog" :docs="project.docs" />

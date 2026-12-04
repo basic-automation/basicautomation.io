@@ -41,6 +41,15 @@ export function blogIndexPath(project: string): string {
   return isSiteSection(project) ? SITE_BLOG_PATH : `/projects/${project}/blog`
 }
 
+/**
+ * A project blog's Atom feed. One function so the route, the pages that
+ * advertise it and the site checks cannot disagree about where it is. The
+ * site's own blog has `/news.xml`, so this is for projects only.
+ */
+export function projectFeedPath(project: string): string {
+  return `/projects/${project}/blog/feed.xml`
+}
+
 /** What to call the blog a post is in, when a mixed list has to say. */
 export function sectionLabel(project: string, projectName: string | undefined): string {
   return isSiteSection(project) ? 'basic automation' : (projectName ?? project)
