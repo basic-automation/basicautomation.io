@@ -84,6 +84,10 @@ jobs:
       - name: Check the rendered site
         env:
           CONTENT_DIR: test/fixtures/content
+          # The committed snapshot only, as the scope note at the top says: a
+          # server that reached GitHub mid-run once swapped WeftDB's README
+          # under the navigation check (server/utils/github.ts, `offline`).
+          NUXT_GITHUB_OFFLINE: "true"
         run: |
           node .output/server/index.mjs &
           server=$!

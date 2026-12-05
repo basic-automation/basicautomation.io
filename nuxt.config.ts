@@ -46,6 +46,12 @@ export default defineNuxtConfig({
     // NUXT_GITHUB_TOKEN only — a bare GITHUB_TOKEN is not mapped; the compose
     // file sets it from BASICAUTOMATION_GITHUB_TOKEN.
     githubToken: '',
+    // Serve the committed snapshot and never call GitHub or crates.io, from
+    // NUXT_GITHUB_OFFLINE. For CI's checks of the rendered site, whose runner
+    // shares the anonymous 60/hour quota: a check that read a README from the
+    // snapshot and then, a minute later, got the live one failed for no fault
+    // of the change it was checking (server/utils/github.ts).
+    githubOffline: false,
     // The post editor's credential, checked by the app itself
     // (server/utils/adminGuard.ts): the same user and bcrypt hash as Caddy's
     // `admin_auth_gate`, from NUXT_ADMIN_USER and NUXT_ADMIN_PASSWORD_HASH.
