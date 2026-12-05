@@ -55,7 +55,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
 # This must track `node:24-alpine`'s own base, because the node binary is linked
 # against that Alpine's musl. `docker run --rm node:24-alpine cat
 # /etc/alpine-release` says which.
-FROM alpine:3.24 AS runtime
+FROM alpine:3.25 AS runtime
 
 WORKDIR /app
 

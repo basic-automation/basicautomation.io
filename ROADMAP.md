@@ -401,13 +401,14 @@ record. There is no run log.
       HTTPS to GitHub was. Nothing in the host's journal for the window names
       it.
 - [x] Trim the image: the runtime layer is no longer a full `node:24-alpine`
-- [x] The Dockerfile's `alpine:3.24` runtime must stay in step with whatever base
+- [x] The Dockerfile's Alpine runtime must stay in step with whatever base
       `node:24-alpine` uses, because the node binary is copied out of that image
       and linked against its musl. No longer a thing to remember on a base bump:
       `npm run bases` (`scripts/check-base-images.mjs`) reads both tags out of the
       Dockerfile, asks the node image for `/etc/alpine-release`, and fails on a
       mismatch. CI's `image` job runs it, which pulls an image that job needs
-      anyway. Today: node:24-alpine is Alpine 3.24.2, runtime is 3.24 — in step.
+      anyway. It caught its first drift on 2026-12-04, when node:24-alpine moved to
+      Alpine 3.25.0; the runtime is now `alpine:3.25`.
 - [ ] Find out whether arti's steady descriptor-upload failures cost the onion
       service visitors. In the container's first 21 h after the 2026-10-10 deploy
       the log holds 1,040 "Too many preemptive onion service circuits
