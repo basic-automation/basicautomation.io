@@ -111,6 +111,28 @@ describe('stripLeadingLogo', () => {
 		expect(stripLeadingLogo('![logo](./logo.svg)\n![logo](./logo2.svg)\n# t'))
 			.toBe('![logo](./logo2.svg)\n# t')
 	})
+
+	// WeftDB's README, 2026-12: an HTML h1 around a <picture>. Rendered, it was
+	// the page's second <h1>, and its relative srcset answered 404.
+	it('drops a leading HTML <h1> that holds only a picture', () => {
+		const md = `<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/weftdb-logo-dark.svg">
+    <img src="docs/assets/weftdb-logo-light.svg" alt="WeftDB" width="240">
+  </picture>
+</h1>
+
+**The time-series database.**`
+		expect(stripLeadingLogo(md)).toBe('**The time-series database.**')
+		expect(stripLeadingLogo('<h1 align="center"><a href="x"><img src="logo.svg"></a></h1>\n\nText')).toBe('Text')
+	})
+
+	it('keeps an HTML <h1> that has words in it, and one that is not leading', () => {
+		expect(stripLeadingLogo('<h1><img src="logo.svg"> WeftDB</h1>\n\nText'))
+			.toBe('<h1><img src="logo.svg"> WeftDB</h1>\n\nText')
+		expect(stripLeadingLogo('Intro\n\n<h1><img src="logo.svg"></h1>'))
+			.toBe('Intro\n\n<h1><img src="logo.svg"></h1>')
+	})
 })
 
 describe('lazyImages', () => {
