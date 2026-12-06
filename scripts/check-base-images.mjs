@@ -3,7 +3,7 @@
  * built against.
  *
  * The Dockerfile does not run node from `node:24-alpine`; it copies the single
- * `node` binary out of that image into a bare `alpine:3.24`, because not
+ * `node` binary out of that image into a bare `alpine:3.25`, because not
  * inheriting npm, corepack and the addon headers is the only way to not ship
  * them. That binary is dynamically linked against the musl in the image it came
  * from. Let the two drift — a node base bump to an image built on Alpine 3.25,

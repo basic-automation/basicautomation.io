@@ -23,4 +23,27 @@ ignore = [
     # crate that is built is 0.7.10, past the fix. Revisit if any of those
     # features turns on. https://rustsec.org/advisories/RUSTSEC-2026-0387.html
     "RUSTSEC-2026-0387",
+    # RUSTSEC-2026-0620, `curve25519-dalek` 4.1.3: the AVX-512 backend gets
+    # scalar multiplication wrong. That backend is compiled only under
+    # `cfg(nightly)`, which the crate's build.rs sets only when rustc is a
+    # nightly (src/backend/mod.rs gates it `all(curve25519_dalek_backend =
+    # "simd", nightly)`). The gateway is built on stable: the Dockerfile's
+    # `rust:1-alpine` and CI's `dtolnay/rust-toolchain@stable`. Checked
+    # 2026-12-05. It is here through arti 0.46 (tor-llcrypto); arti 0.49 moves
+    # to curve25519-dalek 5, so drop this with that upgrade, or sooner if the
+    # gateway is ever built on nightly.
+    # https://rustsec.org/advisories/RUSTSEC-2026-0620.html
+    "RUSTSEC-2026-0620",
+    # RUSTSEC-2026-0459, `libsqlite3-sys` 0.37.0: the bundled SQLite 3.53.x
+    # (CVE-2026-119375) returns uninitialized memory when it opens a database
+    # and a `-wal` file of different page sizes, which only a crafted pair of
+    # files a less trusted party wrote can cause. The fix is rusqlite 0.41.
+    # The only SQLite files the gateway opens are arti's directory caches,
+    # /app/tor/{onyums,fetch}/cache/dir.sqlite3, which arti itself writes.
+    # Checked 2026-12-05 in the live container: /app/tor and every directory
+    # under it is mode 700, owned by `site` (100:101), the user the gateway
+    # runs as, so nothing less trusted can write them. It is here through
+    # tor-dirmgr 0.46, which caps rusqlite below 0.40; drop this with the
+    # arti 0.49 upgrade. https://rustsec.org/advisories/RUSTSEC-2026-0459.html
+    "RUSTSEC-2026-0459",
 ]

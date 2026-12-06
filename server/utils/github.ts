@@ -110,6 +110,17 @@ function token(): string {
   return (config.githubToken as string) || ''
 }
 
+/**
+ * Set by NUXT_GITHUB_OFFLINE (nuxt.config.ts). CI's checks of the rendered
+ * site run with it: on 2026-12-05 the Firefox navigation check picked a
+ * heading id from WeftDB's README as the snapshot had it, the next request got
+ * through to GitHub and served the live README, which has no such heading, and
+ * the check failed on a change that only touched the onion gateway.
+ */
+function offline(): boolean {
+  return !!useRuntimeConfig().githubOffline
+}
+
 async function gh<T>(
   path: string,
   accept = 'application/vnd.github+json',
@@ -272,6 +283,8 @@ const lastLive = new Map<string, RepoMeta>()
  */
 const cachedRepo = defineCachedFunction(
   async (project: Project): Promise<RepoMeta | null> => {
+    // Not an outage, so nothing is recorded as degraded.
+    if (offline()) return fromSnapshot(project.repo)
     try {
       // A piece this refresh could not fetch keeps the last live answer's
       // copy rather than leaving a hole in the page; see carry.ts.

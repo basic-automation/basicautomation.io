@@ -7,7 +7,7 @@
  * is further down the project page. The source is a file this site's own admin
  * wrote, on a volume only this container can reach.
  */
-import { blogName, socialCardAlt, socialCardPath } from '~~/shared/posts/section'
+import { blogName, projectFeedPath, socialCardAlt, socialCardPath } from '~~/shared/posts/section'
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
 const postSlug = computed(() => String(route.params.post))
@@ -53,6 +53,15 @@ const exact = computed(() =>
     : '')
 
 useHead({
+  // This project's own feed, beside the site-wide ones `nuxt.config.ts` puts
+  // on every page, so a reader pointed at a project's news finds the feed for
+  // just that project.
+  link: [{
+    rel: 'alternate',
+    type: 'application/atom+xml',
+    title: () => `Basic Automation — ${blogName(slug.value, project.value?.name)}`,
+    href: () => projectFeedPath(slug.value),
+  }],
   script: [{
     type: 'application/ld+json',
     innerHTML: () => post.value ? ldJson(blogPostingLd(siteUrl, post.value, blogName(slug.value, project.value?.name))) : '',

@@ -41,6 +41,8 @@ describe('README preparation backtracking', () => {
 		['absolutize, a run of `<img `', () => absolutize(KB100('<img '), 'o', 'r', 'main')],
 		['absolutize, a run of `<a `', () => absolutize(KB100('<a '), 'o', 'r', 'main')],
 		['stripLeadingLogo, a logo URL with no `)`', () => stripLeadingLogo('![](' + KB100('logo'))],
+		['stripLeadingLogo, an <h1> that never closes', () => stripLeadingLogo('<h1>' + KB100(' <img src="x"> '))],
+		['stripLeadingLogo, an <h1> of whitespace that never closes', () => stripLeadingLogo('<h1>' + KB100(' '))],
 		['lazyImages, a run of `<img `', () => lazyImages(KB100('<img '))],
 		['slugify, a run of `<`', () => slugify(KB100('<'))],
 	]

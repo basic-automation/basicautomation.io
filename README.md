@@ -33,6 +33,7 @@ Links to a heading, and keyboard focus, always stop below it.
 | `/status` | Whether the site is rendering live data or the fallback snapshot, whether the onion service was last reached over Tor, and how long it has been up |
 | `/releases.xml` | An Atom feed of every release across every project |
 | `/news.xml` | An Atom feed of every published post, the site's own and every project's — `/news` as a feed |
+| `/projects/<slug>/blog/feed.xml` | An Atom feed of one project's posts — that project's news as a feed, linked from its news page |
 | `/sitemap.xml` | Built from the same project list the pages render from |
 | `/robots.txt` | Allows everything, points at the sitemap |
 | `/api/projects` | Card-level JSON for every project |

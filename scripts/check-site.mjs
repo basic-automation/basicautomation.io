@@ -28,7 +28,7 @@ const BASE = (args.find((a) => !a.startsWith('--'))
 const UNLINKED_ROUTES = ['/healthz', '/sitemap.xml', '/robots.txt', '/releases.xml', '/news.xml', '/api/projects']
 
 /** Paths that must answer 404 — a soft 200 on a missing page is the bug. */
-const MUST_404 = ['/projects/no-such-project', '/no-such-page-at-all', '/api/projects/nope', '/api/posts?project=nope']
+const MUST_404 = ['/projects/no-such-project', '/projects/no-such-project/blog/feed.xml', '/no-such-page-at-all', '/api/projects/nope', '/api/posts?project=nope']
 
 /**
  * crates.io serves its app only to something that says it wants HTML; asked
@@ -482,7 +482,7 @@ function checkXml(path, xml) {
   }
   if (stack.length) fail(path, `unclosed <${stack[stack.length - 1]}>`)
 
-  // Every Atom feed — `/releases.xml` and `/news.xml` — by what it is, not by
+  // Every Atom feed — `/releases.xml`, `/news.xml`, each project's — by what it is, not by
   // name, so a third one is checked the day it exists.
   if (/<feed\b/.test(xml)) {
     // What a reader needs to identify the feed and to de-duplicate entries.
@@ -681,6 +681,31 @@ for (const path of UNLINKED_ROUTES) {
   }
   console.log(`  200  ${path}`)
   if (path.endsWith('.xml') && res.body) checkXml(path, res.body)
+}
+
+// ── Each project's own feed ─────────────────────────────────────────────────
+// Linked from every project's news page, but as `.xml` the crawl above does
+// not follow it, so each one is fetched here: every project from the same list
+// the pages render, whether or not it has posts yet — an empty feed has to be
+// a valid one too.
+{
+  const list = await fetch(`${BASE}/api/projects`, { headers: HEADERS })
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null)
+  const slugs = (Array.isArray(list) ? list : list?.projects ?? []).map((p) => p.slug).filter(Boolean)
+  if (!slugs.length) fail('/api/projects', 'listed no projects, so no project feed could be checked')
+  for (const slug of slugs) {
+    const path = `/projects/${slug}/blog/feed.xml`
+    const res = await fetchOnce(BASE + path)
+    if (res.status !== 200) {
+      fail(path, `expected 200, got ${res.status}`)
+      continue
+    }
+    if (res.body) checkXml(path, res.body)
+    const head = await fetch(BASE + path, { method: 'HEAD', headers: HEADERS })
+      .catch((err) => ({ status: 0, error: err.message }))
+    if (head.status !== 200) fail(path, `HEAD answered ${head.status || head.error}, GET answered 200`)
+  }
 }
 
 // ── Every URL the sitemap promises ──────────────────────────────────────────
