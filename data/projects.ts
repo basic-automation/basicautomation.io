@@ -847,6 +847,64 @@ args = ["-y", "@modelcontextprotocol/server-filesystem", "/home/me/notes"]
       },
     ],
   },
+  {
+    slug: 'tang',
+    repo: 'tang',
+    name: 'Tang',
+    logo: '/projects/tang.svg',
+    tagline: 'A loud, retro home screen for Android, built for GrapheneOS',
+    hero: 'Slap an app on this thang.',
+    summary:
+      'A home screen for Android that looks like it means it. A Pixel-style grid, search that '
+      + 'finds apps, settings and recordings, themes drawn from your wallpaper, and an RSS feed '
+      + 'that reads aloud on the phone. No Play Services, no trackers, no account.',
+    metaDescription:
+      'A loud, retro Android home screen for GrapheneOS: Pixel-style grid, fuzzy search, '
+      + 'wallpaper themes and a feed reader. No trackers, no account.',
+    problem:
+      'Launchers that respect your phone tend to look like a settings page, and launchers with '
+      + 'personality tend to phone home. Tang is written in Rust and GPUI end to end, has no '
+      + 'analytics, crash reporting or ads, and touches the network only for things you switch on.',
+    kind: 'Android launcher',
+    status: 'alpha',
+    accent: 'magenta',
+    order: 9,
+    features: [
+      {
+        title: 'A home that behaves like a Pixel',
+        body: 'Grid, dock, folders and widgets, with drag and drop that works the way Launcher3 taught your thumbs. Pages per workspace.',
+      },
+      {
+        title: 'Search that finds things',
+        body: 'Fuzzy and T9 matching over apps, shortcuts, Android and GrapheneOS settings pages, call recordings and, if you allow it, contacts. Type > for commands.',
+      },
+      {
+        title: 'Colours from your wallpaper',
+        body: 'OKLCH palettes generated from the wallpaper, Display-P3 aware, with every text colour held to WCAG AA. Omarchy theme bundles import too.',
+      },
+      {
+        title: 'Workspaces',
+        body: 'Several home setups with their own pages, pins and look, one swipe of the chip bar apart.',
+      },
+      {
+        title: 'A feed that reads to you',
+        body: 'RSS and Atom on their own page, ranked on the phone, with a clean reader and offline read-aloud in a voice that runs on the device.',
+      },
+      {
+        title: 'Private by default',
+        body: 'Contacts, recordings, calendars and reading habits never leave the phone. Every runtime permission is asked from a button you press, never at start-up.',
+      },
+    ],
+    install: {
+      label: 'build, sign and install on a connected phone (no Gradle)',
+      lang: 'shellscript',
+      code: 'scripts/run.sh',
+    },
+    links: [
+      { label: 'Built with GPUI', href: 'https://www.gpui.rs' },
+      { label: 'Made for GrapheneOS', href: 'https://grapheneos.org' },
+    ],
+  },
 ]
 
 /** Repos deliberately left off the site (this site's own repo, the old page). */

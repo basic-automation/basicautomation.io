@@ -45,6 +45,10 @@
       252,
       104
     ],
+    "/projects/tang.svg": [
+      2917,
+      1032
+    ],
     "/projects/weftdb.svg": [
       267,
       168
@@ -62,6 +66,7 @@
     "/projects/shots/skidbladnir-screenshot.webp": "66b76c3306",
     "/projects/skidbladnir.svg": "15cd587dc0",
     "/projects/splimes.svg": "aa663577b8",
+    "/projects/tang.svg": "c7e1f8a654",
     "/projects/weftdb.svg": "412c80562e"
   }
 }
