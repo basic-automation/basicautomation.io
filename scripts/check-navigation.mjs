@@ -237,18 +237,13 @@ try {
 
 				// What the page did on its way back, frame by frame — only read when
 				// the check fails, so a CI failure says where the pixels went.
-				// Where the reader is now, not \`left\`: a lazy image far up the
-				// README can finish after Back and move the page a few pixels (a CI
-				// run read 4026, then the page sat at 4045 and the reload restored
-				// that, correctly), so the reload is judged against what it saved.
-				const before = (await state()).y
 				const untrace = await page.preload(TRACE)
 				await page.reload()
 				await arrive(about)
 				await untrace()
 				s = await state()
-				const reloaded = s.open === true && (!deep || Math.abs(s.y - before) <= SLACK)
-				expect(`a reload reopens it at y ${before}`, reloaded, reloaded ? s : { ...s, trace: await page.evaluate('window.__trace ?? null') })
+				const reloaded = s.open === true && near(s.y)
+				expect(`a reload reopens it at y ${left}`, reloaded, reloaded ? s : { ...s, trace: await page.evaluate('window.__trace ?? null') })
 
 				await click(`a[href="${blog}"]`)
 				await arrive(blog)

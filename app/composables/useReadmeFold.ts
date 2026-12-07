@@ -53,6 +53,21 @@ export function useReadmeFold(readmeHtml: Readonly<Ref<string | null>>) {
   // by the history entry. A convenience: if storage is refused, a reload
   // just lands where it did before.
   const entry = () => readmeTopKey(route.path)
+  // Taken at `beforeunload` when it fires, and kept: by `pagehide` Chromium
+  // has begun tearing the page down and the document can grow under the
+  // reader (19 px on artiqwest's README), which scroll anchoring follows, so
+  // a position read then lands that far past theirs, and each reload crept on
+  // (4019, 4038, 4057). `pagehide` stands in only where `beforeunload` never
+  // came, as on a phone that discards a backgrounded tab.
+  let taken = false
+  const take = () => {
+    taken = true
+    remember()
+  }
+  const fallback = () => {
+    if (!taken) remember()
+    taken = false
+  }
   const remember = () => {
     try {
       if (open.value) sessionStorage.setItem(entry(), String(Math.round(window.scrollY)))
@@ -61,7 +76,8 @@ export function useReadmeFold(readmeHtml: Readonly<Ref<string | null>>) {
     catch {}
   }
   onMounted(async () => {
-    window.addEventListener('pagehide', remember)
+    window.addEventListener('beforeunload', take)
+    window.addEventListener('pagehide', fallback)
     if (open.value) {
       // Opened before hydration: no `toggle` reached `onToggle`, so record it.
       if (history.state?.[KEY] !== true) history.replaceState({ ...history.state, [KEY]: true }, '')
@@ -85,7 +101,10 @@ export function useReadmeFold(readmeHtml: Readonly<Ref<string | null>>) {
     if (Number.isFinite(top)) window.scrollTo({ top, behavior: 'instant' })
     else heading?.scrollIntoView({ block: 'start', behavior: 'instant' })
   })
-  onBeforeUnmount(() => window.removeEventListener('pagehide', remember))
+  onBeforeUnmount(() => {
+    window.removeEventListener('beforeunload', take)
+    window.removeEventListener('pagehide', fallback)
+  })
 
   let handedOver: ScrollRestoration | null = null
 
