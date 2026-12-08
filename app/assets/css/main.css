@@ -407,6 +407,18 @@ body {
 
 .readme img { max-width: 100%; height: auto; }
 .readme p img[src*="img.shields.io"] { display: inline-block; margin: 0.15rem 0.25rem 0.15rem 0; }
+/* A badge keeps the height its attribute reserves even when it fails to load.
+   `height: auto` sizes a loaded image from its ratio, but a broken one falls
+   back to its alt text: img.shields.io answering 408, or a lazy load the page
+   cancels as it unloads, turned weftdb's 20 px badges into 25.8 px lines and a
+   wrapped 49.6 px one, and everything below them moved — 4 px past a heading
+   just jumped to, and a reading position saved 19 px off on artiqwest.
+   Badges only: a screenshot must still shrink with `max-width`. Typed `attr()`
+   is Chromium's for now; elsewhere the declaration is dropped and the badge
+   behaves as before. (`revert-layer` does not do it: it falls back to
+   Tailwind's preflight, `height: auto`.) */
+.readme img[src*="img.shields.io"],
+.readme img[src*="badge"] { height: attr(height px, auto); }
 /* A README's screenshots get the same rule as the site's own screenshot, for
    the same reason: a light-themed app photographed on a light page has no edge
    of its own and dissolves into the layout.
