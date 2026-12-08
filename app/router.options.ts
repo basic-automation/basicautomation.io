@@ -1,5 +1,6 @@
 import type { RouterConfig } from 'nuxt/schema'
 import { START_LOCATION } from 'vue-router'
+import { useNuxtApp } from '#app/nuxt'
 // Nuxt's own router options, which this file would otherwise replace. Not an
 // export of the package, so it is reached by path: if Nuxt moves it, the
 // build fails here rather than the site quietly losing Nuxt's scrolling.
@@ -39,7 +40,30 @@ export default <RouterConfig>{
 		// `beforeunload`, and Chromium drops that write (`history.state.scroll`
 		// is `false` on every reload). A hash is still Nuxt's to scroll to.
 		if (from === START_LOCATION && !saved && !to.hash) return false
+		// Nuxt 4.7 answers the page's own load at once rather than after
+		// `page:loading:end`, as 4.6 did. A `#heading` inside the folded README
+		// was then aimed at before `useReadmeFold` had opened it, and every cold
+		// load of one landed hundreds of pixels past the heading. Waiting for
+		// the page, as before, lets the fold open first.
+		if (from === START_LOCATION && to.hash) await pageLoaded()
 		const position = await nuxt.scrollBehavior?.(to, from, saved)
 		return position && saved && position === saved ? { ...saved, behavior: 'instant' } : position
 	},
+}
+
+/**
+ * The current page has finished loading, and a frame has been drawn — or two
+ * seconds have passed, so a hook that never comes cannot keep the visitor
+ * from their heading.
+ */
+function pageLoaded(): Promise<void> {
+	return new Promise((resolve) => {
+		const limit = setTimeout(resolve, 2000)
+		useNuxtApp().hooks.hookOnce('page:loading:end', () => {
+			requestAnimationFrame(() => {
+				clearTimeout(limit)
+				resolve()
+			})
+		})
+	})
 }
