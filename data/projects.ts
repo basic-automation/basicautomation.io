@@ -852,47 +852,59 @@ args = ["-y", "@modelcontextprotocol/server-filesystem", "/home/me/notes"]
     repo: 'tang',
     name: 'Tang',
     logo: '/projects/tang.svg',
-    tagline: 'A loud, retro home screen for Android, built for GrapheneOS',
+    docs: true,
+    repoDocs: [
+      { path: 'docs/guide/README.md', slug: 'guide', title: 'The Tang guide', summary: 'What is in the power-user guide, page by page.', order: 1, group: 'Guide' },
+      { path: 'docs/guide/command-bar.md', slug: 'command-bar', title: 'Command bar and search', summary: 'Every > command, T9, how results are ranked, and tuning search in config.toml.', order: 2, group: 'Guide' },
+      { path: 'docs/guide/home-and-gestures.md', slug: 'home-and-gestures', title: 'Home, pages and gestures', summary: 'Grid maths, page types, workspaces, and every gesture and drag target.', order: 3, group: 'Guide' },
+      { path: 'docs/guide/themes.md', slug: 'themes', title: 'Themes and looks', summary: 'Presets, wallpaper palettes, icon styles and shapes, and importing your own theme folder.', order: 4, group: 'Guide' },
+      { path: 'docs/guide/feed.md', slug: 'feed', title: 'Feed', summary: 'Sources, OPML, sort modes, TOML rules and Rhai scripts, the reader, read-aloud and smart topics.', order: 5, group: 'Guide' },
+      { path: 'docs/guide/lowdown.md', slug: 'lowdown', title: 'The Lowdown, weather and calendars', summary: 'What the widget shows and when, weather, and ICS calendar links.', order: 6, group: 'Guide' },
+      { path: 'docs/guide/recordings.md', slug: 'recordings', title: 'Call recordings', summary: 'Where recordings come from on each phone, filters, cleanup sets and permissions.', order: 7, group: 'Guide' },
+      { path: 'docs/guide/settings-and-backup.md', slug: 'settings-and-backup', title: 'Settings, backup and safe mode', summary: 'Every section, what export carries, the import preview, and the crash-loop guard.', order: 8, group: 'Guide' },
+      { path: 'docs/guide/install.md', slug: 'install', title: 'Install, permissions and building', summary: 'Requirements, the default-home role, every permission and why, and building from source.', order: 9, group: 'Guide' },
+    ],
+    tagline: 'A loud, retro home screen for Android',
     hero: 'Slap an app on this thang.',
     summary:
-      'A home screen for Android that looks like it means it. A Pixel-style grid, search that '
-      + 'finds apps, settings and recordings, themes drawn from your wallpaper, and an RSS feed '
-      + 'that reads aloud on the phone. No Play Services, no trackers, no account.',
+      'A home screen for Android that looks like it means it. Find anything in a couple of letters, '
+      + 'let your wallpaper pick the colours, and read your news on a feed that ranks itself on '
+      + 'your phone. No ads, no trackers, no account.',
     metaDescription:
-      'A loud, retro Android home screen for GrapheneOS: Pixel-style grid, fuzzy search, '
-      + 'wallpaper themes and a feed reader. No trackers, no account.',
+      'A loud, retro Android home screen: type-to-find-anything search, wallpaper colours, '
+      + 'workspaces and a private news feed. No ads, no trackers.',
     problem:
-      'Launchers that respect your phone tend to look like a settings page, and launchers with '
-      + 'personality tend to phone home. Tang is written in Rust and GPUI end to end, has no '
-      + 'analytics, crash reporting or ads, and touches the network only for things you switch on.',
-    kind: 'Android launcher',
+      'Home screens that respect your privacy tend to look like a settings page, and the ones with '
+      + 'personality tend to phone home. Tang has no analytics, crash reporting or ads, and goes '
+      + 'online only for things you switch on yourself.',
+    kind: 'Android home screen',
     status: 'alpha',
     accent: 'magenta',
     order: 9,
     features: [
       {
-        title: 'A home that behaves like a Pixel',
-        body: 'Grid, dock, folders and widgets, with drag and drop that works the way Launcher3 taught your thumbs. Pages per workspace.',
+        title: 'Type a few letters',
+        body: 'The command bar finds apps, shortcuts, call recordings and over a hundred Android settings pages, and shrugs off typos. Prefer a keypad? Dial your way to an app with T9.',
       },
       {
-        title: 'Search that finds things',
-        body: 'Fuzzy and T9 matching over apps, shortcuts, Android and GrapheneOS settings pages, call recordings and, if you allow it, contacts. Type > for commands.',
+        title: 'Your wallpaper picks the colours',
+        body: 'A full colour scheme built from your wallpaper, with every line of text kept easy to read. Or start from five hand-made looks and bring in your own themes.',
       },
       {
-        title: 'Colours from your wallpaper',
-        body: 'OKLCH palettes generated from the wallpaper, Display-P3 aware, with every text colour held to WCAG AA. Omarchy theme bundles import too.',
+        title: 'Workspaces for every part of your day',
+        body: 'Separate home setups for work, weekends or anything else, each with its own pages, apps and look, one tap apart.',
       },
       {
-        title: 'Workspaces',
-        body: 'Several home setups with their own pages, pins and look, one swipe of the chip bar apart.',
+        title: 'A news feed that is yours',
+        body: 'Follow any site’s RSS feed and read it in a clean reader. Articles are ranked on your phone, and Tang can read them aloud, offline.',
       },
       {
-        title: 'A feed that reads to you',
-        body: 'RSS and Atom on their own page, ranked on the phone, with a clean reader and offline read-aloud in a voice that runs on the device.',
+        title: 'The Lowdown',
+        body: 'One small widget with the date, your next event, your next alarm, the weather and your battery.',
       },
       {
-        title: 'Private by default',
-        body: 'Contacts, recordings, calendars and reading habits never leave the phone. Every runtime permission is asked from a button you press, never at start-up.',
+        title: 'More on GrapheneOS',
+        body: 'Tang runs on any Android 12 phone. On GrapheneOS it also organises your call recordings out of the box and searches GrapheneOS’s own settings.',
       },
     ],
     install: {
@@ -901,10 +913,10 @@ args = ["-y", "@modelcontextprotocol/server-filesystem", "/home/me/notes"]
       code: 'scripts/run.sh',
     },
     links: [
-      { label: 'Built with GPUI', href: 'https://www.gpui.rs' },
-      { label: 'Made for GrapheneOS', href: 'https://grapheneos.org' },
+      { label: 'Power-user guide', href: '/projects/tang/docs' },
     ],
   },
+
 ]
 
 /** Repos deliberately left off the site (this site's own repo, the old page). */

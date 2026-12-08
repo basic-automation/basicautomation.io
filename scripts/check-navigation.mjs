@@ -293,7 +293,12 @@ try {
 			s = await state()
 			expect('opened before hydration, it stays open', s.open === true, s)
 
-			for (const { text } of page.takeErrors()) problems.push(`console: ${text}`)
+			// A README's badges come from other hosts (img.shields.io answers 408
+			// when GitHub is slow to it); their failing is theirs, not the page's.
+			for (const { text, url } of page.takeErrors()) {
+				if (url && new URL(url, BASE).origin !== new URL(BASE).origin && /^Failed to load resource/.test(text)) continue
+				problems.push(`console: ${text}`)
+			}
 				console.log(`  ${problems.length ? '✗' : '·'} ${name.padEnd(7)} ${about}${deep ? '' : ' (README too short to test the scroll position)'}`)
 				for (const p of problems) console.error(`      ${p}`)
 				failures.push(...problems.map((p) => `${name} ${about}: ${p}`))
