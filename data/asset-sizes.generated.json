@@ -9,6 +9,10 @@
       70,
       100
     ],
+    "/projects/mummu.svg": [
+      1362,
+      266
+    ],
     "/projects/nanna.svg": [
       856,
       352
@@ -57,6 +61,7 @@
   "versions": {
     "/projects/artiqwest.svg": "4f5cb7f0e4",
     "/projects/enlil.svg": "5b09a3c65b",
+    "/projects/mummu.svg": "7178b5ee09",
     "/projects/nanna.svg": "37087984a8",
     "/projects/nisaba.svg": "74a412a44f",
     "/projects/onyums.svg": "00938baeb0",
