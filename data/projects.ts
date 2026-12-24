@@ -916,6 +916,78 @@ args = ["-y", "@modelcontextprotocol/server-filesystem", "/home/me/notes"]
       { label: 'Power-user guide', href: '/projects/tang/docs' },
     ],
   },
+  {
+    slug: 'mummu',
+    repo: 'Mummu',
+    name: 'Mummu',
+    logo: '/projects/mummu.svg',
+    tagline: 'Run open AI models on the computer you already own',
+    hero: 'Open models. Your hardware.',
+    summary:
+      'A server and chat page for open AI models that runs on your own computer. It finds your '
+      + 'graphics cards and processor, works out how to split a model between them, and tunes '
+      + 'itself to the machine. Nothing you type leaves it.',
+    metaDescription:
+      'Run open AI models on your own computer. Mummu splits a model across your graphics card '
+      + 'and processor, tunes itself, and works with Ollama apps.',
+    problem:
+      'Running a model at home usually starts with homework: which build matches your card, which '
+      + 'version of the model fits in its memory, how many layers to move to the processor. Get it '
+      + 'wrong and it crashes, or crawls. Mummu looks at the machine and at the model, and makes '
+      + 'those choices itself.',
+    kind: 'Local AI server',
+    status: 'active',
+    accent: 'cyan',
+    order: 10,
+    features: [
+      {
+        title: 'It uses what you have',
+        body: 'Graphics cards and processor work on the same model together. If a model is too big for the card, the rest runs on the processor.',
+      },
+      {
+        title: 'It tunes itself',
+        body: 'Mummu times the different ways of doing the work on your machine and keeps the fastest that holds its quality. There are no speed settings to learn.',
+      },
+      {
+        title: 'Your apps already work with it',
+        body: 'It speaks the same language as Ollama and OpenAI, so chat apps and scripts built for either can point at it instead. It has a chat page of its own too.',
+      },
+      {
+        title: 'Ask your own documents',
+        body: 'Attach files to a chat and the answer draws on them, with the passages it used shown underneath. The reading and searching happen on your machine too.',
+      },
+      {
+        title: 'It gives way to your other programs',
+        body: 'Start a game or a heavy job and Mummu moves work off the graphics card, then takes it back once the card is free again.',
+      },
+      {
+        title: 'It says no instead of guessing',
+        body: 'A model with a part Mummu does not know is refused, and the part is named. You never get a model that loads and quietly talks nonsense.',
+      },
+    ],
+    install: {
+      label: 'build it with Docker, from a copy of the repository',
+      lang: 'shellscript',
+      code: 'docker build -f crates/mummu-serve/Dockerfile -t mummu-serve:local .',
+    },
+    example: {
+      label: 'start it on an NVIDIA card, download a small model, and talk to it',
+      lang: 'shellscript',
+      code: `docker run -d --gpus all -e MUMMU_BACKEND=cuda -p 8095:8095 \\
+  -v mummu-models:/models mummu-serve:local
+
+curl -N http://localhost:8095/api/pull \\
+  -H 'content-type: application/json' \\
+  -d '{"model": "qwen3-0.6b"}'
+
+curl -N http://localhost:8095/api/chat \\
+  -H 'content-type: application/json' \\
+  -d '{"model": "qwen3-0.6b",
+       "messages": [{"role": "user", "content": "hi"}]}'
+
+# Or open http://localhost:8095 and use the chat page.`,
+    },
+  },
 
 ]
 
